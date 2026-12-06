@@ -11,9 +11,10 @@ def send_telegram(msg):
         return
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     requests.post(url, json={"chat_id": CHAT_ID, "text": msg, "parse_mode": "HTML"}, timeout=15)
-
 def main():
+    send_telegram("✅ <b>TEST ALERT!</b>\n\nGumagana na yung BitGo Monitor mo boss! Pag may bagong hoodeth token, ganito yung matatanggap mo.")
     headers = {"Accept": "application/vnd.github+json"}
+
     r = requests.get("https://api.github.com/repos/BitGo/BitGoJS/pulls?state=open&per_page=20&sort=created&direction=desc", headers=headers, timeout=20)
     if r.status_code != 200:
         print(f"GitHub API error: {r.status_code}")
